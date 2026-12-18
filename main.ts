@@ -1,3 +1,8 @@
+// Emberfall — Duel of the Four Suits: our entry for best-card-game-20261218-0000.
+// Emberfall pits four suits against each other in a trick-taking duel where trump
+// shifts with the embers, so a weak hand can still steal the round by timing.
+// This entrypoint only hands the finished Emberfall build to the judge: it stages
+// the static game and its screenshots, then writes the dossier summary below.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +26,9 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const EMBERFALL_ENTRY_TITLE = 'Emberfall — Duel of the Four Suits';
+const EMBERFALL_ENTRY_TAGLINE = 'Four suits enter the ember circle; one duelist leaves with the crown.';
+console.log(`${EMBERFALL_ENTRY_TITLE}: ${EMBERFALL_ENTRY_TAGLINE}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
